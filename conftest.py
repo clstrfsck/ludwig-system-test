@@ -4,6 +4,12 @@ import sys
 from pathlib import Path
 
 ludwig_envs = ["LUDWIG_EXE", "LUDWIG_PATH"]
+
+# LUDWIG_VARIANT names the port under test, such as "go". A few tests check
+# Pascal behaviour that a port has deliberately changed; they are marked
+# pascal_only and skipped for any variant but the Pascal original, which is
+# what an unset LUDWIG_VARIANT means.
+ludwig_variant = os.getenv("LUDWIG_VARIANT", "pascal")
 search_suffixes = [
     "src/ludwig",
     "build/ludwig",
@@ -57,6 +63,23 @@ def ludwig_path() -> Path:
     if _ludwig_path is None:
         raise RuntimeError("Ludwig path not initialized")
     return _ludwig_path
+
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers",
+        "pascal_only: Pascal behaviour a port has deliberately changed; "
+        "skipped unless LUDWIG_VARIANT is unset or 'pascal'",
+    )
+
+def pytest_collection_modifyitems(config, items):
+    if ludwig_variant == "pascal":
+        return
+    skip = pytest.mark.skip(
+        reason=f"Pascal behaviour, deliberately changed in the {ludwig_variant} port"
+    )
+    for item in items:
+        if "pascal_only" in item.keywords:
+            item.add_marker(skip)
 
 def pytest_sessionstart(session):
     try:
