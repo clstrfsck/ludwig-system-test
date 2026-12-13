@@ -1,3 +1,5 @@
+import pytest
+
 from systest import multi_file_edit_test, simple_edit_test
 
 # Lines read from a file: tabs expand to 8-column stops, \r, \v and \f end a
@@ -44,6 +46,7 @@ def test_crlf_gives_extra_empty_line():
 def test_cr_vt_ff_end_lines():
     read_test("ti/x/", "a\rb\x0bc\x0cd\n", "xa\nb\nc\nd\n", 4, "a\nb\x0bc\x0cd\n")
 
+@pytest.mark.pascal_only  # the Go port keeps control characters
 def test_other_control_characters_dropped():
     read_test("ti/x/", "a\x01b\x7fc\n", "xabc\n", 1)
 
