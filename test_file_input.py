@@ -9,7 +9,12 @@ from systest import multi_file_edit_test, simple_edit_test
 
 
 def read_test(
-    cmd: str, infile: str, outfile: str, lines_read: int, backup: str | None = None
+    cmd: str,
+    infile: str,
+    outfile: str,
+    lines_read: int,
+    backup: str | None = None,
+    options: tuple[str, ...] = (),
 ) -> None:
     # `backup` is the original file as the helpers read it back, in text mode,
     # where a lone \r or a \r\n pair comes back as \n.
@@ -22,14 +27,15 @@ def read_test(
             rf"/test_file closed \({lines_read} lines? read\)\.\Z",
             rf"/test_file created \({lines_written} lines? written\)\.\Z",
         ],
-        ["-O"],
+        ["-O", *options],
     )
 
 
 # --- reading ---------------------------------------------------------------
 
 def test_tab_expands_to_next_stop():
-    read_test("ti/x/", "a\tb\n\tc\n", "xa       b\n        c\n", 2)
+    # -T writes the expanded spaces back as they are, so the output shows them.
+    read_test("ti/x/", "a\tb\n\tc\n", "xa       b\n        c\n", 2, options=("-T",))
 
 def test_trailing_spaces_removed_on_read():
     read_test("ti/x/", "abc  \ndef \n", "xabc\ndef\n", 2)
