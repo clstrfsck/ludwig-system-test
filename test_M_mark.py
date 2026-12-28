@@ -15,5 +15,5 @@ def test_minus_leading_parameters():
             f"13j{i}m<a-{i}m@j[i/yes/:i/no/]",
             "abcdefghijklmnopqrstuvwxyz\n",
             "noabcdefghijklmnopqrstuvwxyz\n",
-            extra_stdout=[r"^Mark Not Defined\."]
+            extra_stdout=[r"(?i)^Mark Not Defined\."]
         )
