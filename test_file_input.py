@@ -46,6 +46,7 @@ def test_trailing_tab_removed_on_read():
 def test_blank_line_of_spaces_and_tabs_becomes_empty():
     read_test("ti/x/", "  \n\t \nabc\n", "x\n\nabc\n", 3)
 
+@pytest.mark.pascal_only  # the Go port takes CRLF as one line break
 def test_crlf_gives_extra_empty_line():
     read_test("ti/x/", "abc\r\ndef\r\n", "xabc\n\ndef\n\n", 4, "abc\ndef\n")
 
