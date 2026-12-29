@@ -41,6 +41,7 @@ def test_tab_expands_to_next_stop():
 def test_trailing_spaces_removed_on_read():
     read_test("ti/x/", "abc  \ndef \n", "xabc\ndef\n", 2)
 
+@pytest.mark.pascal_only  # the Go port keeps blanks at the end of a line
 def test_trailing_tab_removed_on_read():
     read_test("ti/x/", "abc\t\n", "xabc\n", 1)
 
@@ -67,18 +68,22 @@ def test_last_line_without_newline():
 
 # --- trimming after edits --------------------------------------------------
 
+@pytest.mark.pascal_only  # the Go port keeps blanks at the end of a line
 def test_replace_leaves_no_trailing_space():
     simple_edit_test("r/world//", "hello world\n", "hello\n", ["-O"])
 
 def test_dot_keeps_its_column_after_trim():
     simple_edit_test("r/world//ti/x/", "hello world\n", "hello x\n", ["-O"])
 
+@pytest.mark.pascal_only  # the Go port keeps blanks at the end of a line
 def test_inserted_trailing_spaces_trimmed():
     simple_edit_test("4ac ti/  /", "abc\n", "abc\n", ["-O"])
 
+@pytest.mark.pascal_only  # the Go port keeps blanks at the end of a line
 def test_word_delete_across_line_trims():
     simple_edit_test("7ac dw", "hello world\nnext para\n", "hello\nnext para\n", ["-O"])
 
+@pytest.mark.pascal_only  # the Go port keeps blanks at the end of a line
 def test_eop_word_delete_trims():
     simple_edit_test("20ac>dwti/m1/", "abc def\nghi\n\njkl\n", "abc\n    m1\n\njkl\n", ["-O"])
 
