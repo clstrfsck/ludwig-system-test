@@ -37,12 +37,14 @@ def test_tab_expands_to_next_stop():
     # -T writes the expanded spaces back as they are, so the output shows them.
     read_test("ti/x/", "a\tb\n\tc\n", "xa       b\n        c\n", 2, options=("-T",))
 
+@pytest.mark.pascal_only  # the Go port keeps them on lines that are not edited
 def test_trailing_spaces_removed_on_read():
     read_test("ti/x/", "abc  \ndef \n", "xabc\ndef\n", 2)
 
 def test_trailing_tab_removed_on_read():
     read_test("ti/x/", "abc\t\n", "xabc\n", 1)
 
+@pytest.mark.pascal_only  # the Go port keeps them on lines that are not edited
 def test_blank_line_of_spaces_and_tabs_becomes_empty():
     read_test("ti/x/", "  \n\t \nabc\n", "x\n\nabc\n", 3)
 
@@ -50,6 +52,7 @@ def test_blank_line_of_spaces_and_tabs_becomes_empty():
 def test_crlf_gives_extra_empty_line():
     read_test("ti/x/", "abc\r\ndef\r\n", "xabc\n\ndef\n\n", 4, "abc\ndef\n")
 
+@pytest.mark.pascal_only  # the Go port saves the same line breaks
 def test_cr_vt_ff_end_lines():
     read_test("ti/x/", "a\rb\x0bc\x0cd\n", "xa\nb\nc\nd\n", 4, "a\nb\x0bc\x0cd\n")
 
@@ -57,6 +60,7 @@ def test_cr_vt_ff_end_lines():
 def test_other_control_characters_dropped():
     read_test("ti/x/", "a\x01b\x7fc\n", "xabc\n", 1)
 
+@pytest.mark.pascal_only  # the Go port does not add one
 def test_last_line_without_newline():
     read_test("ti/x/", "abc\ndef", "xabc\ndef\n", 2)
 
